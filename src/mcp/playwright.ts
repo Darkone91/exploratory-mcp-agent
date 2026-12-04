@@ -98,7 +98,12 @@ export class BrowserSession {
 			// Isolated keeps runs reproducible: no leftover cookies or logins from a
 			// previous session can change what the agent sees.
 			'--isolated',
-			options.headless ? '--headless' : '--headed',
+			// Headed is the server's own default and it no longer accepts a --headed
+			// flag: passing one makes it exit with "unknown option" before the
+			// browser opens, and the run dies with "Connection closed" during
+			// pre-flight - the one path that is on by default. A visible window is
+			// therefore the absence of --headless, not an argument of its own.
+			...(options.headless ? ['--headless'] : []),
 			// Without this the server looks for a system Chrome and refuses to start.
 			'--browser',
 			options.browser,
