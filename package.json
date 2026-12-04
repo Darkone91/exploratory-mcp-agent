@@ -6,6 +6,12 @@
   "description": "An autonomous exploratory-testing agent that drives a browser through Playwright MCP, reasons with a local LLM, and writes up both QA findings and app documentation.",
   "scripts": {
     "start": "tsx src/index.ts",
+    "explore": "tsx src/index.ts --steps 15 --model qwen2.5:14b",
+    "explore:bugs": "tsx src/index.ts --url https://buggy.justtestit.org/ --steps 15 --model qwen2.5:14b",
+    "explore:broken": "tsx src/index.ts --url https://the-internet.herokuapp.com/broken_images --steps 10 --model qwen2.5:14b",
+    "explore:sauce": "tsx src/index.ts --url https://www.saucedemo.com/ --steps 15 --model qwen2.5:14b",
+    "explore:internet": "tsx src/index.ts --url https://the-internet.herokuapp.com/ --steps 15 --model qwen2.5:14b",
+    "explore:shop": "tsx src/index.ts --url https://practicesoftwaretesting.com/ --steps 15 --model qwen2.5:14b",
     "typecheck": "tsc --noEmit",
     "check:config": "tsx tools/check-config.ts",
     "check:dedupe": "tsx tools/check-finding-dedupe.ts",
@@ -17,7 +23,8 @@
     "check:shortlist": "tsx tools/check-shortlist.ts",
     "check:artifacts": "tsx tools/check-artifacts.ts",
     "test": "npm run typecheck && npm run check:config && npm run check:tabs && npm run check:dedupe && npm run check:offsite && npm run check:notes && npm run check:evidence && npm run check:prompt && npm run check:shortlist && npm run check:artifacts",
-    "help": "tsx src/index.ts --help"
+    "help": "tsx src/index.ts --help",
+    "list:tools": "tsx tools/list-tools.ts"
   },
   "engines": {
     "node": ">=20.12"

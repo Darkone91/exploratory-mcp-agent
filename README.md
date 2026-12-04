@@ -66,12 +66,17 @@ This is the case MCP was actually designed for. From the Playwright MCP README:
 npm install
 node node_modules/playwright/cli.js install chromium
 cp .env.example .env          # optional; defaults work
-ollama pull qwen2.5:14b       # or qwen2.5:7b, which is the default
+ollama pull qwen2.5:14b       # what .env.example points at; 7b is the built-in fallback
 npm start -- --url https://the-internet.herokuapp.com --steps 15 --model qwen2.5:14b
 ```
 
 Output lands in `runs/<timestamp>/`. `npm test` runs the typecheck and the
 calibration checks described further down.
+
+`npm run explore:sauce`, `explore:internet`, `explore:shop`, `explore:bugs` and
+`explore:broken` are that same command pointed at the practice sites the examples
+use. `.\tools\explore.ps1` offers the same list as a menu and opens the run's
+`findings.md` when it finishes.
 
 Be patient with the first step. The model has to be loaded into memory before
 anything happens, so expect 20 to 50 seconds of silence, and the loop prints a step
@@ -459,6 +464,8 @@ tools/
   check-prompt.ts          the data wrapper around everything the page returns
   check-shortlist.ts       the ref guard, against the login page it was written for
   check-artifacts.ts       coverage in every report, and transcripts that explain themselves
+  list-tools.ts            every tool the MCP server offers, against the curated names
+  explore.ps1              a menu over the practice sites, then the run's findings
 examples/
   the-internet/            one complete run, kept so the output can be read
                            without running anything
